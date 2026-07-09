@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="https://cdn-icons-png.flaticon.com/256/12285/12285744.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details</title>
+    <!-- Tailwind CSS cdn -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- fontawesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <section  class="min-h-screen bg-slate-950 text-white py-16">
+       <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full">
+            <div class="text-center">
+                <h2
+                    class="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-blue-500 via-violet-400 to-pink-500 bg-clip-text text-transparent p-2">
+                    BMI Calculator</h2>
+                <p class="mt-10 text-gray-300 max-w-4xl mx-auto leading-8 text-lg">BMI Calculator built using pure frontend technologies - HTML, CSS, JavaScript, Bootstrap.</p>
+            </div>
+        </div> 
+        <div class="mt-10 max-w-7xl mx-auto px-6 lg:px-10 w-full">
+            <img src="./images/bmi-img.png" alt="screenshot" class="w-full h-[220px] sm:h-[300px] md:h-[420px] lg:h-[520px] cursor-pointer transition-opacity duration-300 object-contain rounded-xl">
+        </div>
+
+        <div class="mt-20 px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+                <div></div>
+                <!-- card 1 -->
+                 <div data-aos="fade-up" data-aos-delay="300" class="p-7 border-2 border-blue-400 shadow-inner shadow-violet-700 rounded-xl bg-violet-700/15">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-blue-400 tracking-[4px]">Key Features</h2>
+                    <ul class="space-y-3 leading-7 list-disc pl-4">
+                        <li>Modern UI Design</li>
+                        <li>Responsive layout</li>
+                        <li>Real time BMI calculation logic</li>
+                    </ul>
+                 </div>
+                 <!-- card 2 -->
+                  <div data-aos="fade-up" data-aos-delay="300" class="p-7 border-2 border-blue-400 shadow-inner shadow-violet-700 rounded-xl bg-violet-700/15">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-blue-400 tracking-[4px]">Tech Stack</h2>
+
+                    <div class="grid grid-cols-1 text-center gap-6 mt-12">
+                        <span class="text-sm px-6 py-2 border border-violet-700 rounded-xl shadow-inner shadow-pink-500 bg-violet-600/20">HTML</span>
+                        <span class="text-sm px-6 py-2 border border-violet-700 rounded-xl shadow-inner shadow-pink-500 bg-violet-600/20">CSS</span>
+                        <span class="text-sm px-6 py-2 border border-violet-700 rounded-xl shadow-inner shadow-pink-500 bg-violet-600/20">JavaScript</span>
+                       <span class="text-sm px-6 py-2 border border-violet-700 rounded-xl shadow-inner shadow-pink-500 bg-violet-600/20">Bootstrap</span> 
+                    </div>
+                  </div>
+                  <div></div>
+            </div>
+        </div>
+
+        <div class="flex justify-end mt-10 px-6 lg:px-10">
+            <a href="./index.html" class="w-14 h-14 rounded-full bg-gradient-to-r from-blue-500 via-violet-500 to-pink-500 flex items-center justify-center text-white text-xl shadow-inner shadow-pink-600 z-50">
+            <i class="fa-solid fa-house"></i>
+        </a>
+        </div>
+    </section>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+</html>

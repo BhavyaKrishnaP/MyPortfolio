@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="https://cdn-icons-png.flaticon.com/256/12285/12285744.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details</title>
+    <!-- Tailwind CSS cdn -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- fontawesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <section class="min-h-screen bg-slate-950 text-white py-16">
+       <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full">
+            <div class="text-center">
+                <h2
+                    class="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-blue-500 via-violet-400 to-pink-500 bg-clip-text text-transparent p-2">
+                    TODO APP</h2>
+                <p class="mt-10 text-gray-300 max-w-4xl mx-auto leading-8 text-lg">A responsive TODO App built using React.js and Redux Toolkit featuring task management, filtering, date & time selection, and localStorage persistence.</p>
+            </div>
+        </div> 
+
+        <div class="mt-10 max-w-7xl mx-auto px-6 lg:px-10 w-full">
+            <div class="overflow-hidden border border-slate-800 flex justify-center items-center rounded-xl h-[240px] sm:h-[320px] md:h-[450px] lg:h-[600px] p-2 bg-slate-900"> <img id="galleryImage" src="./images/todo-img.jpeg" alt="screenshot"
+                    class="max-w-full max-h-full object-contain cursor-pointer transition-opacity duration-300">
+            </div>
+            <div id="dots" class="flex justify-center gap-3 mt-8"></div>
+        </div>
+
+        <div class="mt-20 px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+                <div></div>
+                <!-- card 1 -->
+                 <div data-aos="fade-up" data-aos-delay="300" class="p-7 border-2 border-blue-400 shadow-inner shadow-violet-700 rounded-xl bg-violet-700/15">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-blue-400 tracking-[4px]">Key Features</h2>
+                    <ul class="space-y-3 leading-7 list-disc pl-4">
+                        <li>Add, Delete and Update tasks</li>
+                        <li>Mark tasks as Completed / Pending</li>
+                        <li>Filter tasks</li>
+                        <li>Added Calendar & Time Picker for scheduling tasks</li>
+                        <li>Persistent data using localStorage</li>
+                        <li>Responsive UI using Tailwind CSS</li>
+                    </ul>
+                 </div>
+                 <!-- card 2 -->
+                  <div data-aos="fade-up" data-aos-delay="300" class="p-7 border-2 border-blue-400 shadow-inner shadow-violet-700 rounded-xl bg-violet-700/15">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-blue-400 tracking-[4px]">Tech Stack</h2>
+
+                    <div class="grid grid-cols-1 text-center gap-6 mt-12">
+                        <span class="text-sm px-6 py-2 border border-violet-700 rounded-xl shadow-inner shadow-pink-500 bg-violet-600/20">React.js</span>
+                        <span class="text-sm px-6 py-2 border border-violet-700 rounded-xl shadow-inner shadow-pink-500 bg-violet-600/20">Redux Toolkit</span>
+                        <span class="text-sm px-6 py-2 border border-violet-700 rounded-xl shadow-inner shadow-pink-500 bg-violet-600/20">Tailwind CSS</span> 
+                        <span class="text-sm px-6 py-2 border border-violet-700 rounded-xl shadow-inner shadow-pink-500 bg-violet-600/20">React Calendar</span>
+                        <span class="text-sm px-6 py-2 border border-violet-700 rounded-xl shadow-inner shadow-pink-500 bg-violet-600/20">React Time Picker</span>
+                    </div>
+                  </div>
+                  <div></div>
+            </div>
+        </div>
+        <div class="flex justify-end mt-10 px-6 lg:px-10">
+            <a href="./index.html" class="w-14 h-14 rounded-full bg-gradient-to-r from-blue-500 via-violet-500 to-pink-500 flex items-center justify-center text-white text-xl shadow-inner shadow-pink-600 z-50">
+            <i class="fa-solid fa-house"></i>
+        </a>
+        </div>
+    </section>
+
+    <script>
+        const images = [
+            "./images/todo-img.jpeg", "./images/todo-1.jpeg"
+        ];
+        const galleryImage = document.getElementById("galleryImage");
+        const dotsContainer = document.getElementById("dots");
+        let current = 0;
+        const TOTAL_DOTS = 2;
+        for (let i = 0; i < TOTAL_DOTS; i++) {
+            const dot = document.createElement("span");
+            dot.className = "w-3 h-3 rounded-full bg-white/40 transition-all duration-300";
+            dotsContainer.appendChild(dot);
+        }
+
+        const dots = document.querySelectorAll("#dots span")
+
+        function showImage() {
+            galleryImage.style.opacity = 0;
+            setTimeout(() => {
+                galleryImage.src = images[current];
+                galleryImage.style.opacity = 1;
+            }, 180);
+
+            dots.forEach(dot => {
+                dot.classList.remove("bg-pink-500");
+                dot.classList.add("bg-white/40");
+            })
+
+            dots[current % TOTAL_DOTS].classList.remove("bg-white/40");
+            dots[current % TOTAL_DOTS].classList.add("bg-pink-500");
+        }
+
+        galleryImage.addEventListener("click", () => {
+            current++;
+            if (current >= images.length) {
+                current = 0;
+            }
+            showImage();
+        })
+
+        let startX = 0;
+        galleryImage.addEventListener("touchstart", e => {
+            startX = e.touches[0].clientX;
+        });
+        galleryImage.addEventListener("touchend", e => {
+            let endX = e.changedTouches[0].clientX;
+            let distance = startX - endX;
+
+            if (distance > 50) {
+                current++;
+                if (current >= images.length) current = 0;
+            } else if (distance < -50) {
+                current--;
+                if (current < 0) current = images.length - 1;
+            }
+            showImage();
+        })
+        showImage();
+    </script>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+</html>
